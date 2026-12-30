@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BR Trader Academy — Learn, Practice, Trade. Trading education from zero to advanced.">
+  <title>BR Trader Academy | Learn • Practice • Trade</title>
+  <style>
+    :root{--black:#080b10;--panel:#111820;--yellow:#ffd400;--white:#f7f8fb;--muted:#aeb8c4;--green:#16b86a}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:#080b10;color:var(--white);line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(7,10,15,.94);backdrop-filter:blur(12px);border-bottom:1px solid #26313d}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900;letter-spacing:.4px;font-size:1.12rem}.brand span{color:var(--yellow)}
+    .navlinks{display:flex;gap:24px;color:#d2d8df;font-size:.94rem}.navlinks a:hover{color:var(--yellow)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;background:var(--yellow);color:#101010;font-weight:800;border:0;cursor:pointer}
+    .btn.outline{background:transparent;color:var(--yellow);border:1px solid var(--yellow)}
+    .hero{padding:48px 0 42px;background:radial-gradient(circle at 75% 20%,#173b37 0,transparent 28%),linear-gradient(135deg,#07090d,#101923 65%,#090d12);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:36px}
+    .eyebrow{color:var(--yellow);font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:.82rem}
+    h1{font-size:clamp(2.6rem,6vw,5rem);line-height:.98;margin:12px 0 18px;font-weight:950;letter-spacing:-2px}
+    h1 span{color:var(--yellow)}.hero p{color:#d1d8df;max-width:570px;font-size:1.08rem}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .hero-art{position:relative;border:1px solid #34414c;border-radius:22px;overflow:hidden;box-shadow:0 22px 65px #0009}
+    .hero-art img{width:100%;display:block;object-fit:cover}
+    .ticker{border-top:1px solid #28333d;border-bottom:1px solid #28333d;background:#0d131a;padding:14px 0;color:#e8edf2;text-align:center;font-weight:700}
+    .ticker span{color:var(--yellow);margin:0 12px}
+    section{padding:68px 0}.section-head{text-align:center;margin:0 auto 34px;max-width:700px}
+    .section-head h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:8px 0}.section-head p{color:var(--muted);margin:0}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .feature,.course,.about-box{background:linear-gradient(145deg,#141d26,#0d131a);border:1px solid #293541;border-radius:18px;padding:22px}
+    .feature .ico{font-size:1.8rem}.feature h3{margin:10px 0 5px}.feature p{margin:0;color:var(--muted);font-size:.92rem}
+    .courses{background:#0b1016}.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .course{padding:14px;overflow:hidden}.course img{width:100%;height:220px;object-fit:cover;border-radius:12px;background:#101820}
+    .course-content{padding:12px 8px 8px}.course h3{font-size:1.25rem;margin:4px 0 8px}
+    .course p{color:var(--muted);margin:0 0 14px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+    .tag{font-size:.78rem;color:#e9edf1;border:1px solid #394653;border-radius:999px;padding:5px 10px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #293541;padding-top:16px}
+    .price{font-size:1.7rem;font-weight:900;color:var(--yellow)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+    .about-box h3{font-size:1.45rem;margin:0 0 12px}.about-box p,.about-box li{color:var(--muted)}
+    .about-box ul{padding-left:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+    .stat{background:#0a1016;border:1px solid #2b3945;border-radius:14px;padding:14px;text-align:center}
+    .stat strong{display:block;color:var(--yellow);font-size:1.35rem}.stat small{color:var(--muted)}
+    .cta{background:linear-gradient(110deg,#1b2b2c,#101820);border:1px solid #34463f;border-radius:22px;padding:34px;text-align:center}
+    .cta h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 8px}.cta p{color:var(--muted);margin:0 auto 20px;max-width:650px}
+    footer{border-top:1px solid #26313d;padding:30px 0;color:var(--muted);font-size:.9rem}
+    .footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.social{display:flex;gap:15px;flex-wrap:wrap}
+    .disclaimer{font-size:.78rem;color:#87929e;margin-top:16px}
+    @media(max-width:800px){.hero-grid,.about-grid{grid-template-columns:1fr}.hero-art{max-width:620px}.features{grid-template-columns:1fr 1fr}.navlinks{display:none}.course-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){nav{height:62px}.brand{font-size:1rem}.hero{padding:38px 0}.features{grid-template-columns:1fr 1fr}.feature{padding:15px}.course img{height:185px}section{padding:52px 0}.cta{padding:25px 18px}.stats{grid-template-columns:1fr 1fr 1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">BR <span>TRADER</span> ACADEMY</a>
+    <div class="navlinks"><a href="#home">Home</a><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <a class="btn" href="https://wa.me/918696580723?text=Hello%20BR%20Trader%20Academy%2C%20I%20want%20course%20details." target="_blank" rel="noopener">Enquire Now</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Learn • Practice • Trade</div>
+      <h1>BR TRADER<br><span>ACADEMY</span></h1>
+      <p>Build your trading knowledge from zero to advanced with structured learning, practical chart study and a strong focus on risk management.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#courses">Explore Courses</a>
+        <a class="btn outline" href="https://wa.me/918696580723?text=Hello%2C%20please%20share%20BR%20Trader%20Academy%20course%20details." target="_blank" rel="noopener">Talk to Academy</a>
+      </div>
+    </div>
+    <div class="hero-art"><img src="assets/course-banner.jpg" alt="BR Trader Academy trading course banner"></div>
+  </div>
+</section>
+
+<div class="ticker">ZERO TO ADVANCE <span>◆</span> CHART STUDY <span>◆</span> OPTION STRATEGIES <span>◆</span> RISK MANAGEMENT</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">What you will learn</div><h2>Learn with a clear process</h2><p>Focus on concepts, practice and disciplined decision-making.</p></div>
+    <div class="features">
+      <article class="feature"><div class="ico">📊</div><h3>Technical Analysis</h3><p>Understand charts, price action, support, resistance and market structure.</p></article>
+      <article class="feature"><div class="ico">🧠</div><h3>SMC Concepts</h3><p>Study liquidity, order blocks, FVG, BOS and CHoCH concepts.</p></article>
+      <article class="feature"><div class="ico">⚖️</div><h3>Risk Management</h3><p>Learn position sizing, stop-loss planning and risk-reward discipline.</p></article>
+      <article class="feature"><div class="ico">🎯</div><h3>Practical Learning</h3><p>Apply concepts through guided examples and chart-based practice.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Academy programs</div><h2>Our Courses</h2><p>Choose a learning path that matches your current level and goals.</p></div>
+    <div class="course-grid">
+      <article class="course">
+        <img src="assets/course-banner.jpg" alt="Trading Mastery Course">
+        <div class="course-content">
+          <div class="eyebrow">Featured program</div><h3>Trading Mastery Course</h3>
+          <p>Zero to Advanced trading learning with concepts and practice.</p>
+          <div class="tags"><span class="tag">Technical Analysis</span><span class="tag">SMC</span><span class="tag">Option Buying & Selling</span><span class="tag">Risk Management</span></div>
+          <div class="price-row"><div class="price">₹8,999</div><a class="btn" href="https://wa.me/918696580723?text=I%20am%20interested%20in%20the%20Trading%20Mastery%20Course." target="_blank" rel="noopener">Enrol Now</a></div>
+        </div>
+      </article>
+      <article class="course">
+        <img src="assets/option-hedging.jpg" alt="Option Hedging and Selling Course">
+        <div class="course-content">
+          <div class="eyebrow">Strategy program</div><h3>Option Hedging & Option Selling</h3>
+          <p>Explore option strategies, hedging concepts and practical risk planning.</p>
+          <div class="tags"><span class="tag">Option Hedging</span><span class="tag">Option Selling</span><span class="tag">Spread Strategies</span><span class="tag">Risk Planning</span></div>
+          <div class="price-row"><div><strong>Course details</strong><br><small style="color:#aeb8c4">Contact for fee</small></div><a class="btn" href="https://wa.me/918696580723?text=I%20want%20details%20for%20the%20Option%20Hedging%20Course." target="_blank" rel="noopener">Enquire</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-box">
+      <div class="eyebrow">About the academy</div><h3>Trading education with practice</h3>
+      <p>BR Trader Academy is focused on helping learners understand the stock market and trading concepts through structured education and chart-based practice.</p>
+      <p>Our learning approach highlights preparation, patience and risk management. Trading involves risk; learning does not guarantee profits.</p>
+      <div class="stats"><div class="stat"><strong>Learn</strong><small>Concepts</small></div><div class="stat"><strong>Practice</strong><small>Charts</small></div><div class="stat"><strong>Manage</strong><small>Risk</small></div></div>
+    </div>
+    <div class="about-box">
+      <div class="eyebrow">Course highlights</div><h3>Build your foundation</h3>
+      <ul><li>Market basics and technical chart reading</li><li>Candlestick and chart patterns</li><li>Support, resistance and trendlines</li><li>Supply and demand concepts</li><li>SMC concepts: OB, FVG, BOS and CHoCH</li><li>Option buying, selling and hedging concepts</li><li>Risk-reward and stop-loss planning</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap"><div class="cta"><div class="eyebrow">Start learning</div><h2>Take the next step in your trading education</h2><p>Contact BR Trader Academy for course syllabus, batch information, fees and admission assistance.</p><a class="btn" href="https://wa.me/918696580723?text=Hello%20BR%20Trader%20Academy%2C%20I%20want%20admission%20details." target="_blank" rel="noopener">WhatsApp for Admission</a></div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <strong style="color:#fff">BR TRADER ACADEMY</strong>
+      <div class="social">
+        <a href="https://www.instagram.com/br_trader723/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@br_trader723" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://t.me/BR_TRADER1" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://www.brtraderacademy.in" target="_blank" rel="noopener">Website</a>
+      </div>
+    </div>
+    <p>Phone: +91 86965 80723 · Salasar–Sikar Road, Ganeri, near Ganesh College</p>
+    <div class="disclaimer">Disclaimer: Educational purposes only. BR Trader Academy is not a SEBI-registered investment adviser. Trading and investing involve market risk. No profit or return is guaranteed. Please do your own research before making financial decisions.</div>
+    <p>© 2026 BR Trader Academy. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
